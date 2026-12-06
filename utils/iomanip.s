@@ -103,8 +103,6 @@ null_term:
 symbl:
     .ascii "0"
 
-termios_size = 60
-
 IOCTL = 0x1D
 EXIT = 0x5D
 WRITE = 0x40

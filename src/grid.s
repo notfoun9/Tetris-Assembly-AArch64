@@ -166,6 +166,19 @@ fill_grid:
 .global print_grid
 print_grid:
     PROLOGUE
+
+// fix the roof in case rotating a block overlapped it
+    mov w0, #'='
+    adr x1, grid
+    mov x2, #1
+    mov x4, columns
+    sub x4, x4, #1
+    fix_roof:
+        strb w0, [x1, x2]
+        add x2, x2, #1
+        cmp x2, x4
+        bne fix_roof
+
     adr x0, field
     adr x10, grid
     mov x11, #0 // raws
